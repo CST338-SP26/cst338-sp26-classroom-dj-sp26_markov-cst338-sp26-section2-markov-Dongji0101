@@ -1,5 +1,8 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 
 public class Markov {
 
@@ -43,4 +46,30 @@ public class Markov {
 
         prevWord = word;
     }
+        public void addFromFile(String filename) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                addLine(line);
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + filename);
+        }
+    }
+
+    public static boolean endsWithPunctuation(String word) {
+        try {
+            if (word == null || word.length() == 0) {
+                return false;
+            }
+
+            char last = word.charAt(word.length() - 1);
+            return PUNCTUATION_MARKS.indexOf(last) >= 0;
+
+        } catch (Exception e) {
+            System.out.println("Error checking punctuation for: " + word);
+            return false;
+        }
+    }
+    
 }
