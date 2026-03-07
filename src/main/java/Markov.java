@@ -3,11 +3,13 @@ import java.util.HashMap;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.Random;
 
 public class Markov {
 
     public static final String BEGINS_SENTENCE = "__$";
     public static final String PUNCTUATION_MARKS = ".!?$";
+    private final Random random = new Random();
 
     private HashMap<String, ArrayList<String>> words;
     private String prevWord;
@@ -71,5 +73,41 @@ public class Markov {
             return false;
         }
     }
-    
+    String randomWord(String word) {
+        ArrayList<String> nextWords = words.get(word);
+
+        if (nextWords == null || nextWords.isEmpty()) {
+            return "";
+        }
+
+        int index = random.nextInt(nextWords.size());
+        return nextWords.get(index);
+    }
+
+    public String getSentence() {
+        ArrayList<String> starters = words.get(BEGINS_SENTENCE);
+
+        if (starters == null || starters.isEmpty()) {
+            return "";
+        }
+
+        StringBuilder sentence = new StringBuilder();
+        String current = starters.get(random.nextInt(starters.size()));
+
+        while (true) {
+            if (endsWithPunctuation(current)) {
+                sentence.append(current);
+                break;
+            }
+
+            sentence.append(current).append(" ");
+            current = randomWord(current);
+
+            if (current.length() == 0) {
+                break;
+            }
+        }
+
+        return sentence.toString();
+    }
 }
