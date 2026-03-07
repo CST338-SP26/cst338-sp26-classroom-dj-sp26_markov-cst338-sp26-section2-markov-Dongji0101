@@ -5,6 +5,19 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.Random;
 
+/**
+ * Title: Markov Text Generator
+ *
+ * Abstract:
+ * Builds a first-order Markov chain from one or more input text files.
+ * Stores each word as a key and the list of words that follow it as values.
+ * Generates sentences by randomly walking the chain until punctuation ends a sentence.
+ *
+ * Author: Emiliano Gomez
+ * Date: 03/06/2026
+*/
+
+
 public class Markov {
 
     public static final String BEGINS_SENTENCE = "__$";
@@ -110,5 +123,8 @@ public class Markov {
 
         return sentence.toString();
     }
-    
+        @Override
+    public String toString() {
+        return words.toString();
+    }
 }
